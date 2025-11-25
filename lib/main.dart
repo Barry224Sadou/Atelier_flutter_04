@@ -13,6 +13,7 @@ class MyWidget extends StatefulWidget {
 
 class _MyWidgetState extends State<MyWidget> {
   int compteur = 0;
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -21,47 +22,45 @@ class _MyWidgetState extends State<MyWidget> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text("Atelier 4 -StatefulWidget"),
+              const Text("Atelier 4 - StatefulWidget"),
               Text("La valeur du compteur est : $compteur"),
-             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-             ElevatedButton(
-                onPressed: () {
-                  setState(() {
-                    compteur --;});
-                },
-            child: Text("-"),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur--;
+                      });
+                    },
+                    icon: const Icon(Icons.remove),
+                  ),
+                  IconButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur = 0;
+                      });
+                    },
+                    icon: const Icon(Icons.refresh),
+                  ),
+                  IconButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur++;
+                      });
+                    },
+                    icon: const Icon(Icons.add),
+                  ),
+                ],
               ),
-             
-              ElevatedButton(
-                onPressed: () {
-                  setState(() {
-                    compteur = 0;});
-                },
-                child: Text("Réinitialiser"), 
-              ),
-            
-              ElevatedButton(
-                onPressed: () {
-                  setState(() {
-                    compteur++;});
-                },
-                child: Text("+"),
-              ),
-              
-              
             ],
-         ),
-       ],
           ),
         ),
       ),
     );
   }
-
 }
-                
                 
             
   
+
