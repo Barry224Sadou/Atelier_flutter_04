@@ -23,15 +23,37 @@ class _MyWidgetState extends State<MyWidget> {
             children: [
               Text("Atelier 4 -StatefulWidget"),
               Text("La valeur du compteur est : $compteur"),
+             Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+             ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    compteur --;});
+                },
+            child: Text("-"),
+              ),
+             
               ElevatedButton(
                 onPressed: () {
                   setState(() {
-                    compteur++;
-                  });
+                    compteur = 0;});
                 },
-                child: Text("Incrémenter"),
+                child: Text("Réinitialiser"), 
               ),
+            
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    compteur++;});
+                },
+                child: Text("+"),
+              ),
+              
+              
             ],
+         ),
+       ],
           ),
         ),
       ),
